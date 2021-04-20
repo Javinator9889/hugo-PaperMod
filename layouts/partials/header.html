@@ -107,4 +107,103 @@
             {{- end }}
         </ul>
     </nav>
+    {{- /*  theme-toggle is enabled  */}}
+    {{- if (not .Site.Params.disableThemeToggle) }}
+    {{- /*  theme is light  */}}
+    {{- if (eq .Site.Params.defaultTheme "light") }}
+    <script>
+        let isDark = false;
+        if (localStorage.getItem("pref-theme") === "dark") {
+            document.body.classList.add('dark');
+            if (window.REMARK42 !== undefined)
+                window.REMARK42.changeTheme('dark');
+            isDark = true;
+        }
+
+    </script>
+    {{- /*  theme is dark  */}}
+    {{- else if (eq .Site.Params.defaultTheme "dark") }}
+    <script>
+        let isDark = true;
+        if (localStorage.getItem("pref-theme") === "light") {
+            document.body.classList.remove('dark')
+            if (window.REMARK42 !== undefined)
+                window.REMARK42.changeTheme('light');
+            isDark = false;
+        }
+
+    </script>
+    {{- else }}
+    {{- /*  theme is auto  */}}
+    <script>
+        let isDark = false;
+        if (localStorage.getItem("pref-theme") === "dark") {
+            document.body.classList.add('dark');
+            if (window.REMARK42 !== undefined)
+                window.REMARK42.changeTheme('dark');
+            isDark = true;
+        } else if (localStorage.getItem("pref-theme") === "light") {
+            document.body.classList.remove('dark')
+            if (window.REMARK42 !== undefined)
+                window.REMARK42.changeTheme('light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.body.classList.add('dark');
+            if (window.REMARK42 !== undefined)
+                window.REMARK42.changeTheme('dark');
+            isDark = true;
+        }
+
+    </script>
+    {{- end }}
+    {{- /*  theme-toggle is disabled and theme is auto  */}}
+    {{- else if (and (ne .Site.Params.defaultTheme "light") (ne .Site.Params.defaultTheme "dark"))}}
+    <script>
+        let isDark = false;
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.body.classList.add('dark');
+            if (window.REMARK42 !== undefined)
+                window.REMARK42.changeTheme('dark');
+            isDark = true;
+        }
+
+    </script>
+    {{- end }}
+    <noscript>
+        <style type="text/css">
+            #theme-toggle,
+            .top-link {
+                display: none;
+            }
+
+        </style>
+        {{- if (and (ne .Site.Params.defaultTheme "light") (ne .Site.Params.defaultTheme "dark")) }}
+        <style>
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --theme: #1d1e20;
+                    --entry: #2e2e33;
+                    --primary: rgba(255, 255, 255, 0.84);
+                    --secondary: rgba(255, 255, 255, 0.56);
+                    --tertiary: rgba(255, 255, 255, 0.16);
+                    --content: rgba(255, 255, 255, 0.74);
+                    --hljs-bg: #2e2e33;
+                    --code-bg: #37383e;
+                    --border: #333;
+                }
+
+                .list {
+                    background: var(--theme);
+                }
+
+                .list:not(.dark)::-webkit-scrollbar-track {
+                    background: 0 0;
+                }
+
+                .list:not(.dark)::-webkit-scrollbar-thumb {
+                    border-color: var(--theme);
+                }
+            }
+        </style>
+        {{- end }}
+    </noscript>
 </header>
