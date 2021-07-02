@@ -206,4 +206,8 @@
 
 {{- if (.Param "katex") }}
 {{- partial "partials/katex.html" . }}
-{{- end}}
+{{- end }}
+
+{{- if (.Param "cite") }}
+<link rel="stylesheet" type="text/css" href="{{ "/hugo-cite.css" | relURL }}" />
+{{- end }}
